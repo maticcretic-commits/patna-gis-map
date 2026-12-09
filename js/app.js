@@ -88,8 +88,23 @@
     earlier:    { label: "Earlier estimates (superseded)", color: "#9ca3af", group: L.layerGroup().addTo(map) },
     resources:  { label: "Nearby resources \u2014 Judicial Academy", color: "#f59e0b", group: L.layerGroup().addTo(map) },
     altloc:     { label: "Alternative location candidates (unverified)", color: "#8b5cf6", group: L.layerGroup().addTo(map) }
+,
+    wtc:       { label: "World Trade Centre — NBCC (MoU signed)", color: "#0284c7", group: L.layerGroup().addTo(map) },
+    metro:     { label: "Patna Metro (Blue Line open)", color: "#dc2626", group: L.layerGroup().addTo(map) },
+    bihta:     { label: "Bihta airport (terminal stalled)", color: "#7c3aed", group: L.layerGroup().addTo(map) },
+    danbihta:  { label: "Danapur–Bihta elevated road", color: "#ea580c", group: L.layerGroup().addTo(map) },
+    nitishsetu: { label: "Nitish Setu bridge (OPEN)", color: "#059669", group: L.layerGroup().addTo(map) },
+    pmch:      { label: "PMCH redevelopment", color: "#db2777", group: L.layerGroup().addTo(map) },
+    gangapath: { label: "JP Ganga Path (Marine Drive)", color: "#0891b2", group: L.layerGroup().addTo(map) },
+    airport:   { label: "JPN Airport — new terminal (open)", color: "#65a30d", group: L.layerGroup().addTo(map) },
+    sonepur:   { label: "Sonepur airport (approved)", color: "#9333ea", group: L.layerGroup().addTo(map) },
+    iitpark:   { label: "IIT Patna Research Park (approved)", color: "#4f46e5", group: L.layerGroup().addTo(map) },
+    ringroad:  { label: "Patna Ring Road bridge", color: "#64748b", group: L.layerGroup().addTo(map) },
+    expressway: { label: "Expressways & major roads", color: "#c026d3", group: L.layerGroup().addTo(map) },
+    smartcity: { label: "Smart City (completed)", color: "#16a34a", group: L.layerGroup().addTo(map) },
+    isbt:      { label: "New ISBT (metro-connected)", color: "#e11d48", group: L.layerGroup().addTo(map) },
   };
-  const counts = { roads: 0, malls: 0, apartments: 0, openland: 0, amenities: 0, shops: 0, userlistings: 0, judicial: 0, sports: 0, nfsu: 0, township: 0, agrifarms: 0, logistics: 0, earlier: 0, resources: 0, altloc: 0 };
+  const counts = { roads: 0, malls: 0, apartments: 0, openland: 0, amenities: 0, shops: 0, userlistings: 0, judicial: 0, sports: 0, nfsu: 0, township: 0, agrifarms: 0, logistics: 0, earlier: 0, resources: 0, altloc: 0, wtc: 0, metro: 0, bihta: 0, danbihta: 0, nitishsetu: 0, pmch: 0, gangapath: 0, airport: 0, sonepur: 0, iitpark: 0, ringroad: 0, expressway: 0, smartcity: 0, isbt: 0 };
   let roadKm = 0;
 
   /* ---------- Bihar Judicial Academy (upcoming) — predicted campus area ---------- */
@@ -160,7 +175,7 @@
   const projectRefs = { farms: [] };
   function renderProjectLayers() {
     // Self-contained: clear our 7 project groups first so re-runs never duplicate.
-    ["judicial", "sports", "nfsu", "township", "agrifarms", "logistics", "earlier", "resources", "altloc"]
+    ["judicial", "sports", "nfsu", "township", "agrifarms", "logistics", "earlier", "resources", "altloc", "wtc", "metro", "bihta", "danbihta", "nitishsetu", "pmch", "gangapath", "airport", "sonepur", "iitpark", "ringroad", "expressway", "smartcity", "isbt"]
       .forEach(k => { LAYERS[k].group.clearLayers(); counts[k] = 0; });
     projectRefs.farms = [];
     projectRefs.earlier = [];
@@ -211,6 +226,7 @@
       "\uD83D\uDCCD Near Dumri village, Punpun block, Patna<br>" +
       "\u2022 Sep 2025 \u2014 Bihar cabinet sanctions ~\u20B9574 cr for acquisition of 100 acres near Dumri for a world-class stadium &amp; sports infrastructure.<br>" +
       "\u2022 Jun 2026 \u2014 Sports minister orders fast-track; proposal forwarded to DM &amp; District Land Acquisition Officer, Patna.<br>" +
+      "\u2022 <b>Dec 2026 check:</b> no standalone project verified — Sports City is a <b>planned component of Pataliputra Township</b>; master-plan stage only, nothing built.<br>" +
       "\u26A0\uFE0F <i>Location <b>approx</b> (village-level anchor) \u2014 exact plot corners not public.</i><br>" +
       'Sources: <a target="_blank" rel="noopener" href="https://timesofindia.indiatimes.com/city/patna/cabinet-nod-to-rs-574-crore-for-land-acquisition-in-punpun-to-build-sports-stadium/articleshow/123658314.cms">TOI</a> \u00B7 ' +
       '<a target="_blank" rel="noopener" href="https://theprint.in/sport/bihar-govt-asks-officials-to-fast-track-rs-574-crore-dumri-sports-city-project-in-patna/2957003/">ThePrint (PTI)</a>';
@@ -243,6 +259,7 @@
       "\u2022 National Forensic Sciences University off-campus centre + Central Forensic Sciences Laboratory.<br>" +
       "\u2022 Labs: DNA testing, fingerprint analysis, cyber forensics, narcotics &amp; explosives.<br>" +
       "\u2022 Training hub for police personnel, judicial officers &amp; security agencies.<br>" +
+      "\u2022 <b>Dec 2026 update:</b> <b>land acquisition stage</b> — Cabinet sanctioned ₹287.16 cr to acquire 50 acres (Apr 2026); acquisition cleared 27 Apr 2026. Not built.<br>" +
       "\uD83D\uDE82 <b>Boundary note:</b> the <b>Patna\u2013Gaya railway line</b> and <b>NH22</b> run NNE parallel just west of this zone (OSM) \u2014 this predicted square was shifted east of both so no boundary crosses them.<br>" +
       "\u26A0\uFE0F <i>Location <b>approx</b>; position relative to Sports City is indicative.</i><br>" +
       'Source: <a target="_blank" rel="noopener" href="https://patnapress.com/bihar-nfsu-cfsl-patna-forensic-lab-project/">Patna Press</a>';
@@ -266,7 +283,8 @@
       "<b>\uD83C\uDFD9\uFE0F Pataliputra Township \u2014 core zone</b><br>" +
       "\uD83D\uDCD0 <b>1,010-acre</b> core across 7 revenue villages: Abdalpur Pipra, Bajidpur, Pipra, Panwar, Nuruddinpur, Dumri, Sikandarpur<br>" +
       "\uD83D\uDCCD Punpun block (~13 km from Patna city)<br>" +
-      "\u2022 81,730-acre \u2018special zone\u2019 across 9 blocks (Punpun, Fatuha, Sampatchak, Dhanarua, Masaurhi, Phulwari + 3 more); land transactions banned till Mar 2027.<br>" +
+      "\u2022 81,730-acre \u2018special zone\u2019 across 9 blocks (Punpun, Fatuha, Sampatchak, Dhanarua, Masaurhi, Phulwari + 3 more).<br>" +
+      "\u2022 <b>Dec 2026 update:</b> land transaction restrictions <b>lifted by Cabinet 28 Oct 2026</b>; master plans — Phase 1 (7 townships) due <b>31 Mar 2027</b>, Phase 2 (4) due <b>30 Jun 2027</b>; World Bank $500M loan approved 6 May 2026. Status: <b>planning / master-plan stage — nothing built</b> as of Nov 2026.<br>" +
       "\u2022 Planned inside: Sports City, Fintech City, logistics hub, <b>judicial academy</b>.<br>" +
       "\u2022 Later draft: core expanded to 3,008 acres / 19 villages in Punpun block.<br>" +
       "\uD83D\uDEE3\uFE0F <b>Boundary note:</b> SH78 (Bihta\u2013Daniyawam\u2013Sarmera Road) and another primary road run E\u2013W through this zone (OSM) \u2014 the drawn square is indicative only, not an official boundary.<br>" +
@@ -328,6 +346,7 @@
       .bindPopup("<b>\uD83D\uDE9A Multi-Modal Logistics Park (planned)</b><br>" +
         "\uD83D\uDCD0 <b>~103\u2013105 acres</b><br>\uD83D\uDCCD Jaitiya mauza, Fatuha<br>" +
         "\u2022 Warehouses + cold storage, inside the Pataliputra Township plan.<br>" +
+        "\u2022 <b>Dec 2026 update:</b> land acquisition / compensation underway as of Jan 2026; construction <b>not begun</b>. Cost conflict: ₹169 cr (official) vs ₹361.12 cr (tracker). Adjacent <b>Fintech City</b> (242 ac, ~₹408 cr, on GIFT City lines) also at land-acquisition stage.<br>" +
         "\uD83D\uDE82 The Neora\u2013Daniwan railway line passes ~20 m SE of this marker (OSM) \u2014 pin is village-level approx; the real site boundary must respect the line.<br>" +
         "\u26A0\uFE0F <i>Location <b>approx</b> (village-level).</i><br>" +
         'Source: <a target="_blank" rel="noopener" href="https://patnapress.com/explained-pataliputra-greenfield-satellite-township-development-plan-2047/">Patna Press</a>')
@@ -393,6 +412,270 @@
       projectRefs.earlier.push({ key: rec.key, marker: mk, chip: rec.chip, lat: rec.lat, lon: rec.lon });
     });
     counts.earlier = EARLIER_RECORDS.length;
+
+    /* ---------- Dec 2026 update — every announced / in-progress project (9 Dec 2026) ---------- */
+    // All facts below are pinned from news / government reports checked 9 Dec 2026.
+    // Positions are verified Nominatim geocodes unless marked approx. Where a
+    // location could not be geocoded (Mangles Road, Didarganj, Bairiya Chak depot,
+    // cruise-terminal sites, Bahadurpur, Taj City Centre), NO pin is drawn — the
+    // item is listed in the About panel instead. Never guess a pin.
+
+    // --- World Trade Centre, Nehru Path (NBCC MoU, 3 Dec 2026) ---
+    // Approx 300 m square centred on the Bihar Museum anchor (25.6077763,
+    // 85.1203199) — the plot is OPPOSITE the museum on Nehru Path; the exact
+    // plot boundary is not public, so the square is indicative only.
+    const WTC_CORNERS = [
+      [25.6064263, 85.1188199],
+      [25.6064263, 85.1218199],
+      [25.6091263, 85.1218199],
+      [25.6091263, 85.1188199]
+    ];
+    const WTC_POPUP =
+      "<b>🏢 World Trade Centre, Patna (MoU signed 3 Dec 2026)</b><br>" +
+      "📍 Nehru Path, opposite the Bihar Museum, Bailey Road<br>" +
+      "💰 <b>~₹3,400 crore</b> tentative (both NBCC parcels together, incl. GST)<br>" +
+      "• World Trade Centre + commercial complexes, office spaces &amp; residential buildings; international-standard design.<br>" +
+      "• MoU: Bihar Building Construction Dept + NBCC (India) Ltd — NBCC fee 6% PMC + 1.25% marketing. Signed in the presence of CM Samrat Choudhary.<br>" +
+      "• Second parcel: <b>Mangles Road</b> — comprehensive planned development; exact plot location not public, so no pin is drawn for it.<br>" +
+      "• No construction timeline published yet (NBCC: details 'to be shared later').<br>" +
+      "⚠️ <i>Plot boundary <b>approx</b> — square is centred on the museum anchor; the real plot is across Nehru Path.</i><br>" +
+      'Sources: <a target="_blank" rel="noopener" href="https://www.drishtiias.com/state-pcs-current-affairs/bihar-signs-mou-with-nbcc-for-world-trade-centre-in-patna">Drishti IAS</a> · ' +
+      '<a target="_blank" rel="noopener" href="https://www.moneycontrol.com/news/business/nbcc-secures-rs-3-400-crore-land-development-project-in-patna-signs-mou-with-bihar-government-14096187.html">Moneycontrol</a> · ' +
+      '<a target="_blank" rel="noopener" href="https://timesofindia.indiatimes.com/city/patna/mou-signed-for-world-trade-centre-opposite-bihar-museum/articleshow/136418968.cms">TOI</a>';
+    projectRefs.wtc = L.polygon(WTC_CORNERS, { color: "#0284c7", weight: 2.5, dashArray: "7 5", fillColor: "#0284c7", fillOpacity: 0.22 })
+      .bindPopup(WTC_POPUP)
+      .bindTooltip("🏢 World Trade Centre (MoU signed 3 Dec 2026 — plot approx)", { sticky: true })
+      .addTo(LAYERS.wtc.group);
+    counts.wtc = 1;
+
+    // --- Patna Metro Phase 1 (partly operational) ---
+    // Operational Blue Line stations geocoded via Nominatim 9 Dec 2026.
+    const METRO_OPEN = [
+      { name: "New ISBT (Patliputra Bus Terminal)", lat: 25.5758380, lon: 85.1873528, note: "operational since 6 Oct 2025" },
+      { name: "Zero Mile", lat: 25.5856705, lon: 85.1867521, note: "operational since 6 Oct 2025" },
+      { name: "Bhootnath", lat: 25.5854746, lon: 85.1735758, note: "operational since 6 Oct 2025" },
+      { name: "Khemnichak (interchange)", lat: 25.5847457, lon: 85.1635946, note: "expected to open end Dec 2026 — trains pass without stopping", opening: true },
+      { name: "Malahi Pakri", lat: 25.5935082, lon: 85.1571167, note: "operational since 2 Jul 2026 (extension)" }
+    ];
+    const METRO_UCON = [ // under construction, Malahi Pakri -> Patna Junction (approx route)
+      { name: "Rajendra Nagar", lat: 25.6005216, lon: 85.1640085 },
+      { name: "PMCH", lat: 25.6203287, lon: 85.1601144 },
+      { name: "Gandhi Maidan", lat: 25.6172993, lon: 85.1450780 },
+      { name: "Patna Junction", lat: 25.5941, lon: 85.1376 }
+    ];
+    const METRO_POPUP =
+      "<b>🚇 Patna Metro — Phase 1</b><br>" +
+      "📐 <b>32.5 km · 24 stations · 2 corridors</b> · 💰 ₹13,365.77 cr (also reported ₹13,411.24 cr — conflict) · ~68% complete (Dec 2026)<br>" +
+      "• <b>Blue Line OPEN:</b> New ISBT – Malahi Pakri since 6 Oct 2025 (extended 2 Jul 2026). Fare ₹30 end-to-end; 8am–8pm; Smart Card from 2 Jul 2026.<br>" +
+      "• <b>Khemnichak interchange</b> (Red + Blue) expected to open end Dec 2026.<br>" +
+      "• <b>Underground to Patna Junction:</b> 7.92 km, 6 stations, tunnelling nearly complete (Dec 2026); target 2028.<br>" +
+      "• <b>Red Line (Danapur–Khemnichak, ~17.9 km):</b> under construction; 8 km underground Rukanpura–Patna Junction not yet awarded; no opening date.<br>" +
+      "• Depot: Bairiya Chak, Sampatchak (exact coords unverified — no pin).<br>" +
+      'Sources: <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Blue_Line_(Patna_Metro)">Wikipedia (Blue Line)</a> · ' +
+      '<a target="_blank" rel="noopener" href="https://www.muzcorner.in/2026/03/patna-metro-project-status-2026.html">Muzcorner (Dec 2026)</a>';
+    L.polyline(METRO_OPEN.map(function (s) { return [s.lat, s.lon]; }), { color: "#dc2626", weight: 4, opacity: 0.95 })
+      .bindPopup(METRO_POPUP)
+      .bindTooltip("🚇 Patna Metro Blue Line — OPEN (New ISBT – Malahi Pakri)", { sticky: true })
+      .addTo(LAYERS.metro.group);
+    L.polyline([[25.5935082, 85.1571167]].concat(METRO_UCON.map(function (s) { return [s.lat, s.lon]; })), { color: "#dc2626", weight: 3, dashArray: "8 6", opacity: 0.8 })
+      .bindPopup(METRO_POPUP)
+      .bindTooltip("🚇 Patna Metro Blue Line — under construction to Patna Junction (target 2028)", { sticky: true })
+      .addTo(LAYERS.metro.group);
+    L.polyline([[25.6343901, 85.0298329], [25.5847457, 85.1635946]], { color: "#dc2626", weight: 3, dashArray: "2 6", opacity: 0.7 })
+      .bindPopup(METRO_POPUP)
+      .bindTooltip("🚇 Patna Metro Red Line — under construction (Danapur Cantt – Khemnichak, approx route)", { sticky: true })
+      .addTo(LAYERS.metro.group);
+    METRO_OPEN.forEach(function (s) {
+      L.circleMarker([s.lat, s.lon], { radius: s.opening ? 7 : 8, color: "#dc2626", weight: 2, dashArray: s.opening ? "3 3" : null, fillColor: "#dc2626", fillOpacity: s.opening ? 0.35 : 0.7 })
+        .bindPopup("<b>🚇 " + s.name + "</b><br>Patna Metro Blue Line — " + s.note)
+        .bindTooltip("🚇 " + s.name + " (" + s.note + ")", { sticky: true })
+        .addTo(LAYERS.metro.group);
+    });
+    METRO_UCON.forEach(function (s) {
+      L.circleMarker([s.lat, s.lon], { radius: 7, color: "#dc2626", weight: 2, dashArray: "3 3", fillColor: "#dc2626", fillOpacity: 0.35 })
+        .bindPopup("<b>🚇 " + s.name + "</b><br>Patna Metro Blue Line — under construction, target 2028")
+        .bindTooltip("🚇 " + s.name + " (under construction — target 2028)", { sticky: true })
+        .addTo(LAYERS.metro.group);
+    });
+    L.circleMarker([25.6343901, 85.0298329], { radius: 7, color: "#dc2626", weight: 2, dashArray: "3 3", fillColor: "#dc2626", fillOpacity: 0.35 })
+      .bindPopup("<b>🚇 Danapur Cantonment</b><br>Patna Metro Red Line — under construction (west end)")
+      .bindTooltip("🚇 Danapur Cantonment (Red Line — under construction)", { sticky: true })
+      .addTo(LAYERS.metro.group);
+    counts.metro = 13;
+
+    // --- Bihta civil enclave / new airport ---
+    projectRefs.bihta = L.circleMarker([25.5874014, 84.8792296], { radius: 9, color: "#7c3aed", weight: 2, fillColor: "#7c3aed", fillOpacity: 0.5 })
+      .bindPopup("<b>✈️ Bihta civil enclave — new airport (under construction, terminal stalled)</b><br>" +
+        "📍 Inside Bihta Air Force Station · 💰 ~₹1,413 cr total (terminal package ₹459.99 cr)<br>" +
+        "• <b>Terminal only ~1.5–2% complete</b>, stalled nearly a year; AAI issued show-cause (Jul 2026) and is moving to terminate the Russian contractor (Industrial Association Vozrozhdenie); PMO PRAGATI review.<br>" +
+        "• Apron / taxiway / runway work over 40% — moving.<br>" +
+        "• Planned: 5M pax/yr rising to 10M; peak 3,000/hr; GRIHA 5-star.<br>" +
+        "• Foundation stone 29 May 2025; target Apr 2027 realistically slipping to late 2027 / 2028.<br>" +
+        "⚠️ <i>Pin is the Air Force Station anchor; the terminal plot sits inside the campus.</i><br>" +
+        "Sources: AAI / PMO PRAGATI review, reported Jul–Dec 2026 (Lok Sabha annexure; newpatna.in tracker)")
+      .bindTooltip("✈️ Bihta airport (terminal stalled ~2% — target slipping)", { sticky: true })
+      .addTo(LAYERS.bihta.group);
+    counts.bihta = 1;
+
+    // --- Danapur–Bihta elevated road ---
+    projectRefs.danbihta = L.polyline([[25.6358901, 85.0474045], [25.5750487, 84.9869580], [25.5610370, 84.8723411]], { color: "#ea580c", weight: 4, opacity: 0.9 })
+      .bindPopup("<b>🛣️ Danapur–Bihta elevated road (under construction)</b><br>" +
+        "📍 Danapur → Neora → Bihta<br>" +
+        "• <b>Figures conflict:</b> 21.0 km / ₹4,537 cr / 45% complete (newpatna.in) vs 25.081 km / ₹1,969 cr / ~60% (Lok Sabha annexure, 6 Aug 2026).<br>" +
+        "• 500th pre-stressed girder placed 5 May 2026.<br>" +
+        "• Target Aug–Sep 2027 (Lok Sabha annexure).<br>" +
+        "⚠️ <i>Route drawn straight through verified anchors — exact alignment may vary.</i><br>" +
+        "Sources: newpatna.in tracker; Lok Sabha annexure 6 Aug 2026")
+      .bindTooltip("🛣️ Danapur–Bihta elevated road (under construction)", { sticky: true })
+      .addTo(LAYERS.danbihta.group);
+    counts.danbihta = 1;
+
+    // --- Nitish Setu (Kacchi Dargah–Bidupur 6-lane Ganga bridge) ---
+    projectRefs.nitishsetu = L.polyline([[25.5590616, 85.2595439], [25.6381604, 85.3516990]], { color: "#059669", weight: 5, opacity: 0.95 })
+      .bindPopup("<b>🌉 Nitish Setu — Kacchi Dargah–Bidupur 6-lane Ganga bridge (OPEN since 21 Nov 2026)</b><br>" +
+        "📍 Kachhi Dargah (NH-30, Patna) → Bidupur (NH-103, Vaishali)<br>" +
+        "📐 19.76 km (9.76 km bridge + ~10 km approaches) · 💰 ~₹5,000 cr<br>" +
+        "• Inaugurated by PM Modi <b>21 Nov 2026</b>; named 'Nitish Setu' by CM Samrat Choudhary.<br>" +
+        "• Phase 1 (Kachhi Dargah–Raghopur Diara, 4.57 km) opened Jun 2025.<br>" +
+        "Sources: PIB / PMO release 21 Nov 2026; TOI")
+      .bindTooltip("🌉 Nitish Setu — OPEN since 21 Nov 2026", { sticky: true })
+      .addTo(LAYERS.nitishsetu.group);
+    counts.nitishsetu = 1;
+
+    // --- PMCH redevelopment ---
+    projectRefs.pmch = L.circleMarker([25.6203287, 85.1601144], { radius: 9, color: "#db2777", weight: 2, fillColor: "#db2777", fillOpacity: 0.5 })
+      .bindPopup("<b>🏥 PMCH redevelopment (under construction — Phase 1 partly open)</b><br>" +
+        "📍 Ashok Rajpath · 💰 ₹5,540.07 cr · 19.58 ha · final 5,462 beds<br>" +
+        "• <b>Tower-3 inaugurated 12 Oct 2026</b> → capacity now 2,500 beds (PICU 5th floor, Modular OT-22 6th floor).<br>" +
+        "• Separate 200-bed PMSSY block (₹200 cr, foundation 2019) still incomplete after ~8 years; contractor blacklisted/removed by CPWD; ₹6.42 cr of equipment unused.<br>" +
+        "Sources: newpatna.in; Patna Press; TOI (Oct–Dec 2026)")
+      .bindTooltip("🏥 PMCH (Tower-3 open 12 Oct 2026 — 2,500 beds now)", { sticky: true })
+      .addTo(LAYERS.pmch.group);
+    counts.pmch = 1;
+
+    // --- JP Ganga Path (Patna Marine Drive) ---
+    // Operational line Digha -> PMCH. Eastern end at Didarganj: Nominatim
+    // returns no result, so the line ends at PMCH with a note — no guessed point.
+    const GANGA_POPUP =
+      "<b>🌊 JP Ganga Path — Patna Marine Drive (fully operational Digha–Didarganj)</b><br>" +
+      "📍 Digha → Didarganj along the Ganga · 20.5–26 km<br>" +
+      "• Phase 1 Digha–PMCH 6.5 km (24 Jun 2022); Phase 2 PMCH–Gai Ghat 5 km (14 Aug 2023); Phase 3 Gai Ghat–Didarganj 9 km (Apr 2025); eastern link to Didarganj Toll Plaza opened 15 Aug 2026.<br>" +
+      "• <b>Cost conflict:</b> ₹3,831 cr vs ₹2,234.46 cr vs ~₹6,000 cr (CM statement).<br>" +
+      "• <b>Extension under construction:</b> Digha–Koilwar 35.65 km, ₹5,500–6,498 cr, target 2030, 18 km elevated over the Ganga.<br>" +
+      "• <b>Announced 23 Aug 2026, not started:</b> 126-km Ganga corridor, ₹70,000 cr (₹20,000 cr state + ₹50,000 cr private).<br>" +
+      "⚠️ <i>Line drawn to PMCH — the Didarganj eastern endpoint could not be geocoded.</i><br>" +
+      "Sources: Wikipedia (JP Ganga Path); newpatna.in; BRPNNL";
+    L.polyline([[25.6524878, 85.0900234], [25.6203287, 85.1601144]], { color: "#0891b2", weight: 4, opacity: 0.95 })
+      .bindPopup(GANGA_POPUP)
+      .bindTooltip("🌊 JP Ganga Path — fully operational (Digha–Didarganj)", { sticky: true })
+      .addTo(LAYERS.gangapath.group);
+    L.polyline([[25.6524878, 85.0900234], [25.5801196, 84.7572565]], { color: "#0891b2", weight: 3, dashArray: "8 6", opacity: 0.8 })
+      .bindPopup(GANGA_POPUP)
+      .bindTooltip("🌊 JP Ganga Path extension — Digha–Koilwar under construction (target 2030)", { sticky: true })
+      .addTo(LAYERS.gangapath.group);
+    counts.gangapath = 2;
+
+    // --- Jay Prakash Narayan International Airport — new terminal ---
+    projectRefs.airport = L.circleMarker([25.5970572, 85.0911625], { radius: 9, color: "#65a30d", weight: 2, fillColor: "#65a30d", fillOpacity: 0.5 })
+      .bindPopup("<b>✈️ JPN Airport — new terminal (OPERATIONAL since 3 Jun 2025)</b><br>" +
+        "📍 Jay Prakash Narayan International Airport, Patna · 💰 ₹1,200–1,217 cr · Builder: NCC Ltd<br>" +
+        "• Inaugurated 29 May 2025 by PM Modi; operational 3 Jun 2025.<br>" +
+        "• 65,150 m², 2 levels, 5 aerobridges, 13 boarding gates, 64 check-in counters; 1 crore pax/yr (up from 25–30 lakh); peak 3,000/hr; MLCP 1,100 cars.<br>" +
+        "• New domestic cargo terminal opened 25 Feb 2025 (7,500 → 22,000 t/yr).<br>" +
+        "• FY 2025–26 traffic: 4,386,376 passengers (+14.8%).<br>" +
+        "Sources: PIB; AAI")
+      .bindTooltip("✈️ JPN Airport new terminal (open since 3 Jun 2025)", { sticky: true })
+      .addTo(LAYERS.airport.group);
+    counts.airport = 1;
+
+    // --- Sonepur greenfield airport ---
+    projectRefs.sonepur = L.circleMarker([25.7094769, 85.1355218], { radius: 9, color: "#9333ea", weight: 2, fillColor: "#9333ea", fillOpacity: 0.5 })
+      .bindPopup("<b>✈️ Sonepur greenfield airport (approved — land acquisition stage)</b><br>" +
+        "📍 4,228 acres at Dariyapur Chaur, between Hajipur and Dumaria, Saran district<br>" +
+        "• Cabinet approved 20 Feb 2026; ₹1,302 cr sanctioned for land acquisition; total ~₹10,000 cr incl. land.<br>" +
+        "• Planned: 4,200 m runway (A380-capable), two runways, CAT III ILS, ATC tower.<br>" +
+        "• DPR by RITES Ltd; land acquisition incl. Social Impact Assessment begun Sep 2026; target completion before 2030.<br>" +
+        "⚠️ <i>Pin is Sonepur town — the Dariyapur Chaur site could not be geocoded.</i><br>" +
+        'Sources: <a target="_blank" rel="noopener" href="https://biharsay.com/article/bihar-cabinet-approves-%E2%82%B91302-crore-sonepur-international-airport">Bihar Say (21 Feb 2026)</a>')
+      .bindTooltip("✈️ Sonepur airport (approved — land acquisition; site approx)", { sticky: true })
+      .addTo(LAYERS.sonepur.group);
+    counts.sonepur = 1;
+
+    // --- IIT Patna Research Park ---
+    projectRefs.iitpark = L.circleMarker([25.5424381, 84.8516072], { radius: 9, color: "#4f46e5", weight: 2, fillColor: "#4f46e5", fillOpacity: 0.5 })
+      .bindPopup("<b>🔬 IIT Patna Research Park (approved — Dec 2026 cabinet)</b><br>" +
+        "📍 IIT Patna, Bihta · 💰 ₹305 cr state share (total ₹480.71 cr)<br>" +
+        "• Centre for Urbanization, Buildings and Environment (CUBE), IIT Madras selected as consultant/PMC (fee 5% = ₹15.25 cr); MoU signing approved.<br>" +
+        "• Plus ₹25 cr matching grant for an ESDM incubation centre (Apr 2026).<br>" +
+        "Sources: Dec 2026 cabinet reports (TOI; theneels.in)")
+      .bindTooltip("🔬 IIT Patna Research Park (approved Dec 2026)", { sticky: true })
+      .addTo(LAYERS.iitpark.group);
+    counts.iitpark = 1;
+
+    // --- Patna Ring Road: Sherpur–Dighwara 6-lane Ganga bridge (NH-131G) ---
+    projectRefs.ringroad = L.polyline([[25.6548957, 84.9804866], [25.7496132, 84.9944160]], { color: "#64748b", weight: 4, dashArray: "8 6", opacity: 0.9 })
+      .bindPopup("<b>🛣️ Patna Ring Road — Sherpur–Dighwara Ganga bridge (under construction)</b><br>" +
+        "📍 Sherpur → Dighwara · 14.52 km (NH-131G) · 💰 ₹3,012.27 cr · <b>~20.6% physical</b> (Lok Sabha annexure, 6 Aug 2026)<br>" +
+        "• Target dates conflict in the annexure itself: 05.09.2027 vs 31.03.2029.<br>" +
+        "• Ring Road (~150 km) sections: Kanhauli–Ramnagar completed; Kanhauli–Sherpur contract finalised, construction after monsoon; Dighwara–Sarai alignment approved, land acquisition to begin; Kacchi Dargah–Ramnagar ~5%.<br>" +
+        "⚠️ <i>Sherpur anchor is approx (APHC Sherpur); route drawn straight.</i><br>" +
+        "Sources: Lok Sabha annexure 6 Aug 2026; newpatna.in")
+      .bindTooltip("🛣️ Ring Road bridge Sherpur–Dighwara (~20.6% — under construction)", { sticky: true })
+      .addTo(LAYERS.ringroad.group);
+    counts.ringroad = 1;
+
+    // --- Expressways & major roads ---
+    const EXPRESSWAY_PINS = [
+      { name: "Amas–Darbhanga Expressway (NH-119D)", lat: 25.5590616, lon: 85.2595439,
+        popup: "<b>🛣️ Amas–Darbhanga Expressway (under construction)</b><br>" +
+          "📐 189 km, 4-lane access-controlled greenfield (Bharatmala, HAM) · 💰 ~₹5,000–6,000 cr<br>" +
+          "• ~30% complete (Jul 2026, package-level); target Dec 2026, expected to slip to 2027.<br>" +
+          "• Amas (Gaya) → Bela Nawada (Darbhanga) via Jehanabad, Patna, Vaishali, Samastipur.<br>" +
+          "⚠️ <i>Pin is the Nitish Setu crossing — the corridor runs both ways from here.</i><br>" +
+          "Sources: TOI (Jul 2026); Magicbricks" },
+      { name: "Patna–Purnea Expressway (NE-09)", lat: 25.6381604, lon: 85.3516990,
+        popup: "<b>🛣️ Patna–Purnea Expressway (early stage — DPR)</b><br>" +
+          "📍 Via Bidupur–Dalsingsarai<br>" +
+          "• DPR awarded, alignment approved (Lok Sabha, Aug 2026); no construction start reported.<br>" +
+          "Source: Lok Sabha annexure 6 Aug 2026" },
+      { name: "Mithapur–Mahuli down-ramp", lat: 25.5274748, lon: 85.1604219,
+        popup: "<b>🛣️ Mithapur–Mahuli down-ramp (sanctioned Dec 2026)</b><br>" +
+          "📍 Two-lane down ramp connecting the Mithapur–Mahuli elevated road and Parsa–Sampatchak road<br>" +
+          "• ₹82.25 cr sanctioned (Dec 2026 cabinet).<br>" +
+          "⚠️ <i>Pin is the Sampatchak anchor (approx).</i><br>" +
+          "Source: TOI cabinet report (Dec 2026)" }
+    ];
+    EXPRESSWAY_PINS.forEach(function (p) {
+      L.circleMarker([p.lat, p.lon], { radius: 8, color: "#c026d3", weight: 2, fillColor: "#c026d3", fillOpacity: 0.5 })
+        .bindPopup(p.popup)
+        .bindTooltip("🛣️ " + p.name, { sticky: true })
+        .addTo(LAYERS.expressway.group);
+    });
+    counts.expressway = EXPRESSWAY_PINS.length;
+
+    // --- Patna Smart City mission ---
+    projectRefs.smartcity = L.circleMarker([25.5953536, 85.1164632], { radius: 9, color: "#16a34a", weight: 2, fillColor: "#16a34a", fillOpacity: 0.5 })
+      .bindPopup("<b>🏙️ Patna Smart City mission (COMPLETED — official)</b><br>" +
+        "📍 Integrated Command &amp; Control Centre, Gardanibagh (approx pin)<br>" +
+        "• <b>All 34 projects, ₹1,430 cr, completed</b> as of 1 Mar 2026 (Rajya Sabha answer USQ 2611, 16 Mar 2026); mission financially closed 31 Mar 2025.<br>" +
+        "• Key works: ICCC ₹272 cr; International Convention Centre ₹490 cr; Mandiri Nala development ₹96 cr; station-area subway ₹73 cr; multimodal hub, Bakri Bazar ₹67 cr.<br>" +
+        "• Mandiri Nala underground drainage + 4-lane surface road completed 20 Jul 2026 (₹92 cr, Bailey Road to Ganga Path).<br>" +
+        "• Note: one blog claims only 17/33 projects done — conflicts with the official Rajya Sabha figure; the official figure governs.<br>" +
+        "Sources: Rajya Sabha USQ 2611 (16 Mar 2026); newpatna.in; TOI")
+      .bindTooltip("🏙️ Smart City mission (completed — 34/34 projects)", { sticky: true })
+      .addTo(LAYERS.smartcity.group);
+    counts.smartcity = 1;
+
+    // --- New ISBT Patliputra ---
+    projectRefs.isbt = L.circleMarker([25.5758380, 85.1873528], { radius: 9, color: "#e11d48", weight: 2, fillColor: "#e11d48", fillOpacity: 0.5 })
+      .bindPopup("<b>🚌 New ISBT Patliputra (operational — now metro-connected)</b><br>" +
+        "📍 Patliputra Bus Terminal, State Highway 1<br>" +
+        "• Long-operational inter-state bus terminal.<br>" +
+        "• <b>Blue Line metro terminus since 6 Oct 2025</b> — ride the metro from here to Malahi Pakri (₹30).<br>" +
+        "Sources: Wikipedia (Blue Line); Muzcorner (Dec 2026)")
+      .bindTooltip("🚌 New ISBT (metro-connected since 6 Oct 2025)", { sticky: true })
+      .addTo(LAYERS.isbt.group);
+    counts.isbt = 1;
   }
   renderProjectLayers(); // initial render
 
@@ -712,7 +995,7 @@
   // Static record layers (project polygons, pins, historical estimates,
   // alternative candidates). Live OSM layers, the Resources layer and user
   // listings stay user-controlled and are never touched by this button.
-  const RESTORE_KEYS = ["judicial", "sports", "nfsu", "township", "agrifarms", "logistics", "earlier", "altloc"];
+  const RESTORE_KEYS = ["judicial", "sports", "nfsu", "township", "agrifarms", "logistics", "earlier", "altloc", "wtc", "metro", "bihta", "danbihta", "nitishsetu", "pmch", "gangapath", "airport", "sonepur", "iitpark", "ringroad", "expressway", "smartcity", "isbt"];
   function restoreAllOutlines() {
     let changed = 0;
     RESTORE_KEYS.forEach(k => {
